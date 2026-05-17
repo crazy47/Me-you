@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Anna 💕</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Fredoka:wght@300..700&display=swap');
+        
+        body {
+            font-family: 'Fredoka', sans-serif;
+            background-color: #FFF0F5;
+            color: #FF69B4;
+            overflow-x: hidden;
+            margin: 0;
+            scroll-behavior: smooth;
+        }
+
+        #hearts-canvas {
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+            z-index: -1; pointer-events: none;
+        }
+
+        /* BULLETPROOF VANILLA SCROLL REVEAL */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px) rotate(var(--tw-rotate, 0deg));
+            transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.2);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0) rotate(var(--tw-rotate, 0deg));
+        }
+
+        /* Enhanced Scrapbook Texture & Shadows */
+        .scrap-card {
+            background: #FFFFFF;
+            box-shadow: 5px 15px 35px rgba(255, 105, 180, 0.25), 
+                        inset 0 0 40px rgba(0, 0, 0, 0.02);
+            border: 1px solid rgba(255, 192, 203, 0.5);
+            position: relative;
+        }
+        
+        /* Realistic Washi Tape styling */
+        .tape {
+            position: absolute;
+            background-color: rgba(255, 182, 193, 0.75);
+            backdrop-filter: blur(1px);
+            height: 32px; width: 100px;
+            border-left: 3px dashed rgba(255, 255, 255, 0.5);
+            border-right: 3px dashed rgba(255, 255, 255, 0.5);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            z-index: 20;
+        }
+        @media (min-width: 768px) { .tape { width: 120px; } }
+
+        .paper-clip {
+            position: absolute;
+            font-size: 2.5rem;
+            top: -20px;
+            left: 15px;
+            z-index: 30;
+            transform: rotate(-15px);
+            filter: drop-shadow(2px 4px 4px rgba(0,0,0,0.1));
+        }
+        @media (min-width: 768px) { .paper-clip { font-size: 3rem; top: -25px; left: 20px; } }
+
+        /* Polaroid Specifics */
+        .polaroid {
+            background: #fff;
+            padding: 12px 12px 40px 12px;
+            box-shadow: 10px 20px 40px rgba(0,0,0,0.08), 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease-in-out;
+        }
+        @media (min-width: 768px) { .polaroid { padding: 16px 16px 48px 16px; } }
+        .polaroid:hover {
+            transform: scale(1.03) rotate(0deg) !important;
+            z-index: 50 !important;
+        }
+
+        .vault-btn {
+            background-color: #FF69B4; color: #FFFFFF;
+            border: 4px solid #FFC0CB; box-shadow: 0 6px 0px #C71585;
+            transition: transform 0.1s; cursor: pointer;
+            text-transform: uppercase; letter-spacing: 2px;
+        }
+        @media (min-width: 768px) { .vault-btn { box-shadow: 0 8px 0px #C71585; } }
+        .vault-btn:active { transform: translateY(6px); box-shadow: 0 0px 0px #C71585; }
+        @media (min-width: 768px) { .vault-btn:active { transform: translateY(8px); } }
+
+        /* Exploding Chat Area */
+        .chat-container { position: relative; height: 400px; width: 100%; }
+        @media (min-width: 768px) { .chat-container { height: 450px; } }
+        .chat-bubble {
+            position: absolute; 
+            padding: 10px 18px; border-radius: 22px; font-weight: 600;
+            max-width: 230px; font-size: 0.95rem;
+            box-shadow: 5px 10px 20px rgba(255, 105, 180, 0.2);
+            opacity: 0; visibility: hidden;
+        }
+        @media (min-width: 768px) {
+            .chat-bubble { padding: 14px 22px; border-radius: 25px; max-width: 280px; font-size: 1.1rem; }
+        }
+        .mine { background: #FF69B4; color: white; border-bottom-right-radius: 4px; }
+        .hers { background: #FFFFFF; color: #FF69B4; border: 2px solid #FFB6C1; border-bottom-left-radius: 4px; }
+
+        /* Ripped Paper Aesthetics */
+        .ripped-paper {
+            background: #fff;
+            background-image: linear-gradient(rgba(255,255,255,0) 95%, #FFE4E1 95%);
+            background-size: 100% 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            position: relative;
+        }
+
+        /* Real Notebook Lines */
+        .notebook-paper {
+            background-color: #FCFCFC;
+            background-image: repeating-linear-gradient(transparent, transparent 31px, #FFD1DC 31px, #FFD1DC 32px);
+            box-shadow: 0 25px 50px rgba(255, 182, 193, 0.4);
+            padding: 45px 30px 45px 65px; position: relative;
+        }
+        @media (min-width: 768px) {
+            .notebook-paper { background-image: repeating-linear-gradient(transparent, transparent 37px, #FFD1DC 37px, #FFD1DC 38px); padding: 60px 40px 60px 90px; }
+        }
+        .notebook-paper::before {
+            content: ''; position: absolute; top: 0; bottom: 0; left: 50px;
+            width: 2px; background-color: #FF69B4; opacity: 0.4;
+        }
+        @media (min-width: 768px) { .notebook-paper::before { left: 70px; } }
+        
+        .handwriting { font-family: 'Caveat', cursive; font-size: 1.8rem; color: #C71585; line-height: 32px; }
+        @media (min-width: 768px) { .handwriting { font-size: 2.5rem; line-height: 38px; } }
+        .sticker { position: absolute; z-index: 10; pointer-events: none; filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.08)); }
+    </style>
+</head>
+<body>
+
+    <canvas id="hearts-canvas"></canvas>
+
+    <div class="sticker text-5xl md:text-7xl" style="top: 5%; left: 3%;">🎀</div>
+    <div class="sticker text-6xl md:text-8xl" style="top: 25%; right: 4%; transform: rotate(15deg);">🧸</div>
+    <div class="sticker text-4xl md:text-5xl" style="top: 50%; left: 2%;">✨</div>
+    <div class="sticker text-6xl md:text-8xl" style="top: 72%; right: 8%; transform: rotate(-10deg);">💌</div>
+    <div class="sticker text-4xl md:text-6xl" style="top: 88%; left: 5%;">🐾</div>
+
+    <section class="min-h-screen flex flex-col justify-center items-center relative px-6 pt-10 overflow-hidden">
+        <div class="hero-text text-center relative z-10 w-full max-w-3xl">
+            <p class="text-xl md:text-3xl tracking-[0.3em] md:tracking-[0.4em] uppercase font-black text-[#FFB6C1] mb-2 transform -rotate-3 block">Top Secret Archive</p>
+            <h1 class="text-[4.5rem] sm:text-[8rem] md:text-[11rem] lg:text-[13rem] font-black text-[#FF69B4] leading-none drop-shadow-2xl transform rotate-2 break-words">Hi Anna!</h1>
+            
+            <div class="scrap-card mt-8 md:mt-12 p-6 md:p-12 transform -rotate-2 rounded-3xl max-w-2xl mx-auto">
+                <div class="tape top-[-16px] left-[30%] md:left-[35%] rotate-3 bg-[#FFB6C1]/90"></div>
+                <div class="paper-clip">📎</div>
+                <p class="text-xl md:text-3xl font-bold leading-relaxed text-[#FF82AB] font-sans">
+                    I know we have to keep our relationship lowkey right now, but that just makes our bond feel like a secret treasure hunt. 💕
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 md:py-20 relative max-w-6xl mx-auto px-6 overflow-visible">
+        <h2 class="handwriting text-center text-5xl md:text-7xl text-[#FF69B4] mb-12 md:mb-20 transform -rotate-2">Our Tiny Timeline ✨</h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-12 items-center relative">
+            
+            <div class="reveal md:col-span-7 transform -rotate-2 md:-rotate-3" style="--tw-rotate: -3deg;">
+                <div class="scrap-card p-6 md:p-10 rounded-3xl bg-white border-2">
+                    <div class="tape top-[-15px] left-10 -rotate-6 bg-[#FF69B4]"></div>
+                    <span class="text-4xl md:text-6xl absolute right-4 top-4 md:right-6 md:top-6 opacity-30">🗓️</span>
+                    <h3 class="text-3xl md:text-4xl font-black mb-3 text-[#FF69B4]">Month One:</h3>
+                    <p class="text-lg md:text-2xl text-gray-700 leading-relaxed">
+                        Between heavy uni deadlines, running errands, and trying to align our matching schedules... things got super chaotic. We didn't even get to celebrate May 12th properly.
+                    </p>
+                </div>
+            </div>
+
+            <div class="reveal md:col-span-5 transform rotate-3 md:rotate-6 md:mt-24" style="--tw-rotate: 6deg;">
+                <div class="w-64 h-64 sm:w-72 sm:h-72 md:w-80 md:h-80 scrap-card rounded-full mx-auto bg-pink-50 border-4 border-dashed border-[#FFB6C1] flex flex-col justify-center items-center p-6 md:p-8 text-center shadow-inner">
+                    <div class="tape top-[-5px] right-8 md:right-12 rotate-45 bg-[#FFB6C1]"></div>
+                    <span class="text-3xl md:text-4xl mb-1 md:mb-2">🩹</span>
+                    <h3 class="text-2xl md:text-3xl font-black mb-1 md:mb-2 text-[#C71585]">But...</h3>
+                    <p class="text-md md:text-xl font-medium text-[#FF69B4]">
+                        Your simple words kept me completely grounded through all the madness.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="py-16 md:py-20 max-w-4xl mx-auto px-6 text-center relative z-20">
+        <div class="reveal inline-block mb-10 md:text-center w-full">
+            <h3 class="text-2xl md:text-3xl font-black text-[#FF69B4] mb-4 uppercase tracking-wider">Spamming Memories</h3>
+            <button onclick="spawnChat()" id="chat-btn" class="vault-btn px-8 py-4 md:px-12 md:py-6 rounded-full text-xl md:text-2xl font-bold transform -rotate-1 hover:scale-105 transition-transform w-full sm:w-auto">
+                Tap for a memory bubble 💌
+            </button>
+        </div>
+        
+        <div class="reveal chat-container border-4 border-dashed border-[#FFB6C1] rounded-3xl bg-white/50 backdrop-blur-sm" id="chat-container">
+            <p class="text-center w-full px-4 absolute top-[45%] left-0 text-[#FFB6C1] text-xl md:text-2xl font-bold opacity-60" id="chat-hint">
+                (Click the button to scatter random texts we sent)
+            </p>
+        </div>
+    </section>
+
+    <section class="py-16 md:py-20 relative max-w-5xl mx-auto px-6 overflow-hidden md:overflow-visible">
+        <div class="reveal text-center mb-12 md:mb-16">
+            <h2 class="handwriting text-5xl md:text-7xl text-[#FF69B4] inline-block transform rotate-1">Music that reminds me of you 🎧</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-10 items-start">
+            
+            <div class="reveal scrap-card p-5 md:p-6 rounded-2xl transform -rotate-1 md:rotate-2" style="--tw-rotate: -2deg;">
+                <div class="tape top-[-15px] left-1/3 -rotate-3 bg-yellow-100/80 text-xs text-center font-mono py-1 border border-dashed border-yellow-300">Mixtape #1</div>
+                
+                <div class="bg-zinc-900 text-zinc-400 p-5 md:p-6 rounded-xl font-mono shadow-2xl border-4 border-zinc-700 mt-4">
+                    <div class="flex justify-between items-center border-b border-zinc-700 pb-3 mb-4">
+                        <span class="text-xs">A-SIDE</span>
+                        <span class="text-xs text-pink-500 font-bold">● COZY VIBES</span>
+                    </div>
+                    <div class="bg-zinc-800 p-4 rounded-lg text-center border-2 border-zinc-600 my-4">
+                        <p class="text-white font-bold text-lg md:text-xl tracking-wide uppercase truncate">glue song</p>
+                        <p class="text-sm text-zinc-400">beabadoobee</p>
+                    </div>
+                    <div class="text-center text-xs text-zinc-500 pt-2 font-sans">
+                        <span>Pure comfort food for the soul.</span>
+                    </div>
+                </div>
+                <p class="handwriting text-xl md:text-2xl mt-4 text-center text-[#C71585]">"I've never known anyone like you..." This song is literally us just existing together.</p>
+            </div>
+
+            <div class="reveal relative mt-6 md:mt-12 group w-full min-h-[420px] md:min-h-[450px]">
+                
+                <audio id="best-part-audio" src="Best-part.mp3"></audio>
+
+                <div id="vinyl-record" class="absolute top-6 md:top-12 left-1/2 -ml-24 md:left-4 md:ml-0 w-48 h-48 md:w-64 md:h-64 rounded-full bg-zinc-900 border-4 border-zinc-800 flex items-center justify-center shadow-2xl transition-all duration-700 ease-out z-0 transform md:translate-x-12 select-none pointer-events-none">
+                    <div class="absolute inset-3 md:inset-4 rounded-full border border-zinc-700/40"></div>
+                    <div class="absolute inset-7 md:inset-10 rounded-full border border-zinc-700/30"></div>
+                    <div class="absolute inset-12 md:inset-16 rounded-full border border-zinc-700/20"></div>
+                    <div class="w-16 h-16 md:w-20 md:h-20 rounded-full bg-pink-200 border-4 border-white flex items-center justify-center text-center p-1 shadow-inner">
+                        <p class="text-[8px] md:text-[9px] font-black uppercase text-pink-600 leading-none tracking-tighter">Best Part ☕</p>
+                    </div>
+                    <div class="absolute w-2.5 h-2.5 md:w-3 md:h-3 rounded-full bg-[#FFF0F5] border border-gray-300"></div>
+                </div>
+
+                <div class="ripped-paper p-6 md:p-8 border-2 border-dashed border-gray-300 rounded-sm transform rotate-1 md:rotate-3 shadow-xl relative z-10 bg-white">
+                    <div class="absolute top-[-20px] right-6 md:right-10 text-3xl md:text-4xl">📌</div>
+                    
+                    <div class="border-l-4 border-pink-400 pl-4">
+                        <h4 class="text-xl md:text-2xl font-black text-gray-800 uppercase tracking-wide">Current Rotation ⚡</h4>
+                        <p class="text-xs md:text-sm font-bold text-gray-400 mb-4 md:mb-6">Press play to listen with me</p>
+                        
+                        <div class="flex items-center gap-4 bg-pink-50/90 backdrop-blur-xs p-3 rounded-2xl border border-pink-100 mb-6 max-w-xs relative z-20">
+                            <button onclick="toggleAudio()" id="play-btn" class="w-12 h-12 rounded-full bg-[#FF69B4] text-white flex items-center justify-center text-xl font-bold shadow-md hover:scale-105 active:scale-95 transition-transform">
+                                ▶
+                            </button>
+                            <div class="flex-1">
+                                <p class="text-sm font-black text-gray-700 truncate">Best Part</p>
+                                <p class="text-xs text-pink-500 font-bold">Daniel Caesar ft. H.E.R.</p>
+                            </div>
+                        </div>
+
+                        <p class="font-serif italic text-lg md:text-xl text-gray-700 my-2">"You're the coffee that I need in the morning..."</p>
+                        <p class="font-serif italic text-lg md:text-xl text-gray-700 my-2">"You're my sunshine in the rain when it's pouring..."</p>
+                        
+                        <p class="text-right text-pink-600 font-bold mt-6 tracking-wider text-sm">— Best Part</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <section class="min-h-screen flex flex-col justify-center items-center text-center py-16 relative px-6">
+        <div class="reveal max-w-xl w-full bg-white/40 border-4 border-dashed border-[#FFB6C1] p-6 md:p-12 rounded-3xl relative">
+            <div class="absolute -top-10 md:--top-12 text-5xl md:text-7xl">🔑</div>
+            <h2 class="text-3xl md:text-6xl font-black text-[#FF69B4] mb-4 md:mb-6">So I made you a safe place.</h2>
+            <p class="text-base md:text-xl text-gray-600 mb-6 md:mb-8 font-medium">A scrapbook memory vault hidden away from everything and everyone else.</p>
+            
+            <div id="gift-wrapper" class="cursor-pointer inline-block" onclick="openVault()">
+                <div id="gift" class="text-[7rem] md:text-[9rem] transform rotate-6 hover:rotate-[-12deg] hover:scale-125 transition-all duration-300 filter drop-shadow-xl">
+                    🎁
+                </div>
+                <p class="text-xl md:text-2xl mt-4 md:text-6xl font-black text-[#FF82AB] animate-pulse tracking-wide uppercase">Tap box to open the vault</p>
+            </div>
+        </div>
+    </section>
+
+    <div id="the-vault" class="hidden pb-32 md:pb-40 bg-gradient-to-b from-[#FFF0F5] to-[#FFE4E1]">
+        
+        <div class="text-center pt-20 pb-12 px-6">
+            <span class="text-xl md:text-3xl block mb-2 font-bold tracking-wider">🔒 ACCESS GRANTED</span>
+            <h1 class="text-4xl sm:text-6xl md:text-8xl font-black text-[#FF69B4] tracking-tight drop-shadow-md uppercase">Our Secret Gallery</h1>
+            <p class="text-base md:text-xl text-[#FF82AB] mt-2 font-medium">Safe & locked away just for us two.</p>
+        </div>
+
+        <section class="max-w-6xl mx-auto px-6 relative flex flex-col items-center md:block h-auto md:h-[650px] gap-12 md:gap-0 overflow-visible mt-8 md:mt-12">
+            
+            <div class="reveal relative md:absolute md:top-0 md:left-[8%] z-30 transform -rotate-3 md:-rotate-12" style="--tw-rotate: -12deg;">
+                <div class="polaroid w-64 sm:w-72 border border-gray-100">
+                    <div class="tape top-[-20px] left-1/2 -ml-[50px] rotate-2 bg-[#FFB6C1]/80"></div>
+                    <img src="anna_selfie.jpg" alt="Anna" class="w-full aspect-square object-cover rounded-lg shadow-inner">
+                    <p class="handwriting text-center mt-4 md:mt-6 text-3xl md:text-4xl text-[#C71585]">Prettiest girl ever 💕</p>
+                </div>
+            </div>
+
+            <div class="reveal relative md:absolute md:top-[60px] md:right-[10%] z-20 transform rotate-3 md:rotate-12" style="--tw-rotate: 12deg;">
+                <div class="polaroid w-64 sm:w-72 border border-gray-100">
+                    <div class="tape top-[-15px] right-12 rotate-[-12deg] bg-[#FF69B4]/80"></div>
+                    <img src="carl_selfie.jpg" alt="Carl" class="w-full aspect-square object-cover rounded-lg shadow-inner">
+                    <p class="handwriting text-center mt-4 md:mt-6 text-3xl md:text-4xl text-[#C71585]">Me missing you</p>
+                </div>
+            </div>
+
+            <div class="reveal relative md:absolute md:bottom-0 md:left-[1/2] md:ml-0 md:left-[35%] z-40 transform -rotate-1 md:-rotate-2" style="--tw-rotate: -2deg;">
+                <div class="polaroid w-64 sm:w-80 md:w-96 border-2 border-dashed border-[#FFB6C1]">
+                    <div class="tape top-[-25px] left-12 rotate-6 bg-yellow-100/90 text-yellow-700 text-[10px] md:text-xs px-3 py-1 border border-yellow-200">🔒 RESERVED SPOT</div>
+                    <div class="w-full aspect-[4/3] bg-pink-50/50 border-4 border-dashed border-[#FFB6C1] flex flex-col items-center justify-center p-4 md:p-6 text-center">
+                        <span class="text-4xl md:text-6xl mb-2 md:mb-3 animate-bounce">🎓</span>
+                        <span class="font-black text-lg sm:text-xl md:text-2xl text-[#FF69B4] uppercase tracking-wide">Locked until Graduation Day!</span>
+                        <p class="text-[10px] md:text-xs text-[#FF82AB] mt-1 max-w-[180px] md:max-w-[200px]">For the first picture we get to take out completely in the open.</p>
+                    </div>
+                    <p class="handwriting text-center mt-4 md:mt-6 text-3xl md:text-4xl text-[#FF69B4]">Soon... ⏳</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="max-w-3xl mx-auto px-6 mt-24 md:mt-40 relative z-30">
+            <div class="reveal transform rotate-1" style="--tw-rotate: 1deg;">
+                <div class="notebook-paper w-full rounded-sm">
+                    <div class="tape top-[-22px] right-12 md:right-24 rotate-12 bg-[#FFB6C1] w-[120px] md:w-[160px] h-[35px]"></div>
+                    <div class="absolute top-3 left-3 md:top-4 md:left-4 text-3xl md:text-4xl">🧸</div>
+                    
+                    <div class="handwriting">
+                        <p>Dear Anna,</p><br>
+                        <p>I know keeping us a secret from your parents is hard right now, and I know our student schedules have been absolutely crazy lately. But I wanted to build this special space to remind you that no matter how loud or messy the daily grind gets, you are always my priority.</p><br>
+                        <p>May 12th was just the beginning of our countdown. I honestly can't wait until graduation when we don't have to keep things lowkey anymore, but until that day arrives, we have this vault. Just for us.</p><br>
+                        <p>I am so incredibly proud of how hard you are working. Keep grinding, take long deep breaks when you need them, and open up this link whenever you miss me.</p><br>
+                        <p class="text-right mr-4 md:mr-10">Love Always,<br><span class="text-4xl md:text-5xl text-[#FF69B4] font-black">Carl</span></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="max-w-xs sm:max-w-md mx-auto px-6 mt-16 pb-20 text-center relative z-30 reveal">
+            
+            <p class="text-xs sm:text-sm font-black text-[#FF82AB] mb-4 uppercase tracking-widest animate-pulse">
+                ✨ The story doesn't end here... ✨
+            </p>
+            
+            <button onclick="window.location.href='vault.html'" class="vault-btn w-full py-5 rounded-full text-lg sm:text-xl font-black tracking-wider transform hover:scale-105 transition-all duration-200">
+                Enter Our Full Vault 📂
+            </button>
+        </section>
+    </div>
+
+    <script>
+        // BULLETPROOF SCROLL REVEAL UTILITY
+        function checkReveals() {
+            const reveals = document.querySelectorAll(".reveal");
+            const windowHeight = window.innerHeight;
+            reveals.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                if (elementTop < windowHeight - 60) {
+                    element.classList.add("active");
+                }
+            });
+        }
+        window.addEventListener("scroll", checkReveals);
+        setTimeout(checkReveals, 150);
+
+        // Safe Hero Layout Tweaks via GSAP
+        gsap.from(".hero-text h1", { y: 100, opacity: 0, duration: 1.6, ease: "elastic.out(1, 0.5)" });
+        gsap.from(".hero-text p", { scale: 0.6, opacity: 0, duration: 1.2, delay: 0.4, ease: "back.out(1.5)" });
+        gsap.from(".scrap-card", { y: 50, opacity: 0, rotation: 6, duration: 1.2, delay: 0.7 });
+
+        // Floating Micro-Movements for Decorative Scrapbook Stickers
+        gsap.utils.toArray('.sticker').forEach(sticker => {
+            gsap.to(sticker, {
+                y: "-=20", 
+                rotation: "random(-12, 12)", 
+                duration: "random(3, 5)", 
+                yoyo: true, 
+                repeat: -1, 
+                ease: "sine.inOut"
+            });
+        });
+
+        // Chat Bubble Data Cluster
+        const chats = [
+            { text: "ganon ba eyown?", type: "hers" },
+            { text: "lab", type: "mine" },
+            { text: "Loveyyy", type: "hers" },
+            { text: "na mimiss na kita pooo :((", type: "mine" },
+            { text: "ingat ka", type: "mine" },
+            { text: "iloveyouu always, even though i am not that affectionate to u all the time but i hope you, u know that im always by your side and in good times and not okaaayyy!!", type: "hers" }
+        ];
+        let chatIndex = 0;
+
+        function spawnChat() {
+            if (chatIndex === 0) document.getElementById("chat-hint").style.display = 'none';
+            if (chatIndex >= chats.length) {
+                document.getElementById("chat-btn").innerText = "Vault Available Below 👇";
+                return;
+            }
+
+            const container = document.getElementById("chat-container");
+            const bubble = document.createElement("div");
+            bubble.className = `chat-bubble ${chats[chatIndex].type}`;
+            bubble.innerText = chats[chatIndex].text;
+            container.appendChild(bubble);
+
+            const isMobile = window.innerWidth < 768;
+            const deductionWidth = isMobile ? 240 : 290;
+            const deductionHeight = isMobile ? 90 : 110;
+
+            const randomX = Math.random() * (container.offsetWidth - deductionWidth); 
+            const randomY = Math.random() * (container.offsetHeight - deductionHeight);
+            const randomRot = (Math.random() - 0.5) * 30; 
+
+            gsap.set(bubble, { x: container.offsetWidth / 2, y: container.offsetHeight, scale: 0.3, rotation: 0 });
+
+            gsap.to(bubble, {
+                autoAlpha: 1, 
+                x: randomX, y: randomY, rotation: randomRot, scale: 1,
+                duration: 1.4, ease: "elastic.out(1, 0.5)"
+            });
+
+            chatIndex++;
+        }
+
+        // Vault Open Scroll Trigger Functions
+        function openVault() {
+            const gift = document.getElementById("gift");
+            gsap.to(gift, { rotation: 720, scale: 0, opacity: 0, duration: 0.6, ease: "power2.in" });
+            
+            const vault = document.getElementById("the-vault");
+            vault.classList.remove("hidden");
+            
+            setTimeout(() => {
+                window.scrollTo({ top: vault.offsetTop, behavior: 'smooth' });
+                checkReveals(); 
+            }, 350);
+        }
+
+        // Audio Player Toggle Function with Smart Responsive Vinyl Directions
+        let vinylTween = null;
+
+        function toggleAudio() {
+            const audio = document.getElementById('best-part-audio');
+            const btn = document.getElementById('play-btn');
+            const vinyl = document.getElementById('vinyl-record');
+            const isMobile = window.innerWidth < 768;
+            
+            if (audio.paused) {
+                audio.play();
+                btn.innerText = "⏸";
+                btn.classList.add('bg-[#C71585]');
+
+                if (isMobile) {
+                    // Slide up on smaller viewports to prevent cutting out page left/right bounds
+                    gsap.to(vinyl, { y: "-=75", x: 0, duration: 0.8, ease: "back.out(1.2)" });
+                } else {
+                    // Standard desktop sideways expansion layout
+                    gsap.to(vinyl, { x: "-=120", y: 0, duration: 0.8, ease: "back.out(1.2)" });
+                }
+
+                if (!vinylTween) {
+                    vinylTween = gsap.to(vinyl, { rotation: 360, duration: 3, repeat: -1, ease: "none" });
+                } else {
+                    vinylTween.play();
+                }
+            } else {
+                audio.pause();
+                btn.innerText = "▶";
+                btn.classList.remove('bg-[#C71585]');
+
+                if (isMobile) {
+                    gsap.to(vinyl, { y: 0, x: 0, duration: 0.8, ease: "power2.out" });
+                } else {
+                    gsap.to(vinyl, { x: 0, y: 0, duration: 0.8, ease: "power2.out" });
+                }
+
+                if (vinylTween) vinylTween.pause();
+            }
+        }
+
+        // Canvas Heart Animation Mechanics
+        const canvas = document.getElementById("hearts-canvas");
+        const ctx = canvas.getContext("2d");
+        function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+        window.addEventListener('resize', resize); resize();
+        
+        class Heart {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = canvas.height + Math.random() * 100;
+                this.size = Math.random() * 10 + 5;
+                this.speed = Math.random() * 0.7 + 0.3;
+                this.drift = Math.random() * 1.4 - 0.7;
+                this.opacity = Math.random() * 0.3 + 0.1;
+            }
+            update() {
+                this.y -= this.speed; this.x += this.drift;
+                if (this.y < -25) { this.y = canvas.height; this.x = Math.random() * canvas.width; }
+            }
+            draw() {
+                ctx.globalAlpha = this.opacity; ctx.fillStyle = "#FFB6C1";
+                ctx.beginPath();
+                const d = this.size; const kX = this.x; const kY = this.y;
+                ctx.moveTo(kX, kY + d / 4); ctx.quadraticCurveTo(kX, kY, kX + d / 2, kY);
+                ctx.quadraticCurveTo(kX + d, kY, kX + d, kY + d / 3); ctx.quadraticCurveTo(kX + d, kY + d * 2 / 3, kX + d / 2, kY + d);
+                ctx.quadraticCurveTo(kX, kY + d * 2 / 3, kX, kY + d / 3); ctx.quadraticCurveTo(kX, kY, kX - d / 2, kY);
+                ctx.quadraticCurveTo(kX, kY + d / 4, kX, kY + d / 4); ctx.fill();
+            }
+        }
+        let hearts = Array.from({length: 25}, () => new Heart());
+        function animateCanvas() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            hearts.forEach(h => { h.update(); h.draw(); });
+            requestAnimationFrame(animateCanvas);
+        }
+        animateCanvas();
+    </script>
+</body>
+</html>
