@@ -135,6 +135,24 @@
             z-index: 100;
         }
 
+        .nav-toggle {
+            display: none;
+            background: #fff;
+            color: var(--text-dark);
+            border: 3px solid var(--text-dark);
+            border-radius: 12px;
+            padding: 0.55rem 0.8rem;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 2px 2px 0px var(--text-dark);
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+        }
+
         .nav-links {
             display: flex;
             gap: 1rem;
@@ -200,6 +218,74 @@
             margin-bottom: 0.5rem;
         }
 
+        .media-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .media-tab-btn {
+            background: #fff;
+            color: var(--text-dark);
+            border: 3px solid var(--text-dark);
+            border-radius: 999px;
+            padding: 0.7rem 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 3px 3px 0px var(--text-dark);
+            transition: transform 0.15s ease, background 0.2s ease;
+        }
+
+        .media-tab-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .media-tab-btn.active {
+            background: var(--soft-pink);
+        }
+
+        .media-panel {
+            display: none;
+        }
+
+        .media-panel.active {
+            display: block;
+        }
+
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .video-card {
+            background: #fff;
+            border: 3px solid var(--text-dark);
+            border-radius: 4px;
+            padding: 1rem;
+            padding-bottom: 1.5rem;
+            box-shadow: var(--retro-shadow);
+        }
+
+        .video-card video {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+            border-radius: 6px;
+            border: 2px solid var(--text-dark);
+            display: block;
+            background: #000;
+        }
+
+        .video-note {
+            margin-top: 0.75rem;
+            font-size: 0.95rem;
+            color: #7a626c;
+            text-align: center;
+        }
+
         /* Cute Polaroid Photo Cards Fixes */
         .photo-grid {
             display: grid;
@@ -251,6 +337,42 @@
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 2rem;
+        }
+
+        .inventory-tabs {
+            display: none;
+            gap: 0.75rem;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .inventory-tab-btn {
+            background: #fff;
+            color: var(--text-dark);
+            border: 3px solid var(--text-dark);
+            border-radius: 999px;
+            padding: 0.7rem 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 3px 3px 0px var(--text-dark);
+            transition: transform 0.15s ease, background 0.2s ease;
+        }
+
+        .inventory-tab-btn.active {
+            background: var(--soft-pink);
+        }
+
+        .inventory-tab-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .inventory-panel {
+            display: block;
+        }
+
+        .inventory-panel.active {
+            display: block;
         }
 
         .split-column {
@@ -321,6 +443,74 @@
             transition: width 0.5s ease-in-out;
         }
 
+        .music-dock {
+            position: fixed;
+            right: 1rem;
+            bottom: 1rem;
+            z-index: 150;
+            display: none;
+            align-items: center;
+            gap: 0.85rem;
+            background: rgba(255, 255, 255, 0.92);
+            border: 3px solid var(--text-dark);
+            border-radius: 18px;
+            padding: 0.85rem 1rem;
+            box-shadow: var(--retro-shadow);
+            backdrop-filter: blur(8px);
+        }
+
+        .music-dock.visible {
+            display: flex;
+        }
+
+        .music-toggle {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            border: 3px solid var(--text-dark);
+            background: linear-gradient(180deg, #fff, var(--soft-pink));
+            color: var(--dark-pink);
+            font-size: 1.2rem;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 4px 0 var(--text-dark);
+            animation: musicFloat 2.8s ease-in-out infinite;
+            flex: 0 0 auto;
+        }
+
+        .music-toggle:active {
+            transform: translateY(4px);
+            box-shadow: 0 0 0 var(--text-dark);
+        }
+
+        .music-info {
+            min-width: 150px;
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+        }
+
+        .music-info span {
+            font-weight: 700;
+            color: var(--text-dark);
+            font-size: 0.95rem;
+        }
+
+        .music-volume {
+            width: 160px;
+            accent-color: var(--dark-pink);
+        }
+
+        .music-status {
+            font-size: 0.78rem;
+            color: #7a626c;
+        }
+
+        @keyframes musicFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
         /* Cute Love Letters Interface */
         .letter-card {
             background: #fff;
@@ -353,7 +543,73 @@
 
         @media (max-width: 768px) {
             .split-container { grid-template-columns: 1fr; }
-            .navbar { flex-direction: column; gap: 1rem; }
+            .navbar {
+                flex-wrap: wrap;
+                gap: 0.75rem;
+                padding: 1rem;
+            }
+
+            .nav-toggle {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .nav-menu {
+                display: none;
+                width: 100%;
+            }
+
+            .navbar.nav-open .nav-menu {
+                display: block;
+            }
+
+            .nav-links {
+                width: 100%;
+                flex-direction: column;
+                gap: 0.5rem;
+                margin-top: 0.25rem;
+            }
+
+            .nav-links li {
+                width: 100%;
+            }
+
+            .nav-links a {
+                display: block;
+                width: 100%;
+                text-align: center;
+            }
+
+            .music-dock {
+                left: 1rem;
+                right: 1rem;
+                bottom: 1rem;
+                justify-content: space-between;
+                flex-wrap: wrap;
+            }
+
+            .music-info {
+                min-width: 0;
+                flex: 1 1 180px;
+            }
+
+            .music-volume {
+                width: 100%;
+                max-width: 220px;
+            }
+
+            .inventory-tabs {
+                display: flex;
+            }
+
+            .split-column.is-hidden-mobile {
+                display: none;
+            }
+
+            .split-column.is-visible-mobile {
+                display: block;
+            }
         }
     </style>
 </head>
@@ -373,28 +629,81 @@
         
         <nav class="navbar">
             <a href="index.html" class="back-btn">⬅️ Rage Quit</a>
-            <ul class="nav-links">
-                <li><a onclick="switchPage('together')" id="link-together" class="active">📸 Co-Op Album</a></li>
-                <li><a onclick="switchPage('split')" id="link-split">🧑‍🤝‍🧑 P1 & P2</a></li>
-                <li><a onclick="switchPage('monthsary')" id="link-monthsary">🏆 Level Tracker</a></li>
-                <li><a onclick="switchPage('letters')" id="link-letters">💌 Scroll Room</a></li>
-            </ul>
+            <button class="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" onclick="toggleNavMenu()">☰</button>
+            <div class="nav-menu" id="nav-menu">
+                <ul class="nav-links">
+                    <li><a onclick="switchPage('together')" id="link-together" class="active">📸 Co-Op Album</a></li>
+                    <li><a onclick="switchPage('split')" id="link-split">🧑‍🤝‍🧑 P1 & P2</a></li>
+                    <li><a onclick="switchPage('monthsary')" id="link-monthsary">🏆 Level Tracker</a></li>
+                </ul>
+            </div>
         </nav>
 
         <section id="page-together" class="vault-page active-page">
             <div class="page-header">
-                <h1>Co-Op Album</h1>
-                <p>Captured frames of party member achievements</p>
+                <h1>General Pics</h1>
+                <p>our shared moments</p>
             </div>
-            <div class="photo-grid">
-                <div class="photo-card" style="--item-rotation: -2deg;">
-                    <img src="anna_selfie.jpg" alt="Anna">
+            <div class="media-tabs" role="tablist" aria-label="General pics media type">
+                <button class="media-tab-btn active" type="button" onclick="switchMediaTab('gallery')" id="tab-gallery" role="tab" aria-selected="true">Image Gallery</button>
+                <button class="media-tab-btn" type="button" onclick="switchMediaTab('videos')" id="tab-videos" role="tab" aria-selected="false">Videos</button>
+            </div>
+
+            <div id="media-gallery" class="media-panel active" role="tabpanel" aria-labelledby="tab-gallery">
+                <div class="photo-grid">
+                    <div class="photo-card" style="--item-rotation: -2deg;">
+                        <img src="images/IMG_3707.jpg" alt="Shared memory 1">
+                    </div>
+                    <div class="photo-card" style="--item-rotation: 3deg;">
+                        <img src="images/IMG_3754.jpg" alt="Shared memory 2">
+                    </div>
+                    <div class="photo-card" style="--item-rotation: -1deg;">
+                        <img src="images/IMG_3763.jpg" alt="Shared memory 3">
+                    </div>
+                    <div class="photo-card" style="--item-rotation: 2deg;">
+                        <img src="images/IMG_3892.jpg" alt="Shared memory 4">
+                    </div>
+                    <div class="photo-card" style="--item-rotation: -3deg;">
+                        <img src="images/IMG_3893.jpg" alt="Shared memory 5">
+                    </div>
+                    <div class="photo-card" style="--item-rotation: 1deg;">
+                        <img src="images/IMG_3898.jpg" alt="Shared memory 6">
+                    </div>
+                    <div class="photo-card" style="--item-rotation: -2deg;">
+                        <img src="images/IMG_3899.jpg" alt="Shared memory 7">
+                    </div>
+                    <div class="photo-card" style="--item-rotation: 3deg;">
+                        <img src="images/IMG_3900.jpg" alt="Shared memory 8">
+                    </div>
+                    <div class="photo-card" style="--item-rotation: -1deg;">
+                        <img src="images/IMG_3903.jpg" alt="Shared memory 9">
+                    </div>
+                    <div class="photo-card" style="--item-rotation: 2deg;">
+                        <img src="images/IMG_4201.jpg" alt="Shared memory 10">
+                    </div>
+                    <div class="photo-card" style="--item-rotation: -3deg;">
+                        <img src="images/IMG_4202.jpg" alt="Shared memory 11">
+                    </div>
+                    <div class="photo-card" style="--item-rotation: -1deg;">
+                        <img src="images/IMG_4466.jpg" alt="Shared memory 15">
+                    </div>
+                    <div class="photo-card" style="--item-rotation: 2deg;">
+                        <img src="images/IMG_4467.jpg" alt="Shared memory 16">
+                    </div>
+                    <div class="photo-card" style="--item-rotation: 2deg;">
+                        <img src="images/IMG_4510.jpg" alt="Shared memory 16">
+                    </div>
                 </div>
-                <div class="photo-card" style="--item-rotation: 3deg;">
-                    <img src="anna_selfie.jpg" alt="Anna">
-                </div>
-                <div class="photo-card" style="--item-rotation: -1deg;">
-                    <img src="anna_selfie.jpg" alt="Anna">
+            </div>
+
+            <div id="media-videos" class="media-panel" role="tabpanel" aria-labelledby="tab-videos">
+                <div class="video-grid">
+                    <div class="video-card">
+                        <video controls playsinline>
+                            <source src="videos/first.mp4" type="video/mp4">
+                        </video>
+                        <p class="video-note">let him cook</p>
+                    </div>
                 </div>
             </div>
         </section>
@@ -404,20 +713,81 @@
                 <h1>Character Inventory</h1>
                 <p>Individual profile logs</p>
             </div>
+            <div class="inventory-tabs" role="tablist" aria-label="Character inventory tabs">
+                <button class="inventory-tab-btn active" type="button" id="inventory-tab-anna" role="tab" aria-selected="true" onclick="switchInventoryTab('anna')">🌸 Anna</button>
+                <button class="inventory-tab-btn" type="button" id="inventory-tab-carl" role="tab" aria-selected="false" onclick="switchInventoryTab('carl')">⚡ Carl</button>
+            </div>
             <div class="split-container">
-                <div class="split-column">
-                    <h3>🌸 PLAYER 1 (HER)</h3>
-                    <div class="photo-grid" style="grid-template-columns: 1fr;">
-                        <div class="photo-card">
-                            <div class="photo-placeholder" style="height: 200px;">Her Single Pix</div>
+                <div class="split-column inventory-panel active is-visible-mobile" id="inventory-panel-anna" role="tabpanel" aria-labelledby="inventory-tab-anna">
+                    <h3>🌸 ANNA</h3>
+                    <div class="photo-grid" style="grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));">
+                        <div class="photo-card" style="--item-rotation: -2deg;">
+                            <img src="annas_images/photo_1_2026-06-14_11-21-14.jpg" alt="Anna photo 1">
+                        </div>
+                        <div class="photo-card" style="--item-rotation: 2deg;">
+                            <img src="annas_images/photo_2_2026-06-14_11-21-14.jpg" alt="Anna photo 2">
+                        </div>
+                        <div class="photo-card" style="--item-rotation: -1deg;">
+                            <img src="annas_images/photo_3_2026-06-14_11-21-14.jpg" alt="Anna photo 3">
+                        </div>
+                        <div class="photo-card" style="--item-rotation: 3deg;">
+                            <img src="annas_images/photo_4_2026-06-14_11-21-14.jpg" alt="Anna photo 4">
+                        </div>
+                        <div class="photo-card" style="--item-rotation: -3deg;">
+                            <img src="annas_images/photo_5_2026-06-14_11-21-14.jpg" alt="Anna photo 5">
+                        </div>
+                        <div class="photo-card" style="--item-rotation: 1deg;">
+                            <img src="annas_images/photo_6_2026-06-14_11-21-14.jpg" alt="Anna photo 6">
+                        </div>
+                        <div class="photo-card" style="--item-rotation: -1deg;">
+                            <img src="annas_images/photo_7_2026-06-14_11-21-14.jpg" alt="Anna photo 7">
                         </div>
                     </div>
                 </div>
-                <div class="split-column">
-                    <h3>⚡ PLAYER 2 (HIM)</h3>
-                    <div class="photo-grid" style="grid-template-columns: 1fr;">
-                        <div class="photo-card">
-                            <div class="photo-placeholder" style="height: 200px;">His Single Pix</div>
+                <div class="split-column inventory-panel is-hidden-mobile" id="inventory-panel-carl" role="tabpanel" aria-labelledby="inventory-tab-carl">
+                    <h3>⚡ CARL</h3>
+                    <div class="photo-grid" style="grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));">
+                        <div class="photo-card" style="--item-rotation: -2deg;">
+                            <img src="carls_images/photo_1_2026-06-14_11-25-29.jpg" alt="Carl photo 1">
+                        </div>
+                        <div class="photo-card" style="--item-rotation: -1deg;">
+                            <img src="carls_images/photo_3_2026-06-14_11-25-29.jpg" alt="Carl photo 3">
+                        </div>
+                        <div class="photo-card" style="--item-rotation: 3deg;">
+                            <img src="carls_images/photo_4_2026-06-14_11-25-29.jpg" alt="Carl photo 4">
+                        </div>
+                        <div class="photo-card" style="--item-rotation: -3deg;">
+                            <img src="carls_images/photo_5_2026-06-14_11-25-29.jpg" alt="Carl photo 5">
+                        </div>
+                        <div class="photo-card" style="--item-rotation: 1deg;">
+                            <img src="carls_images/photo_6_2026-06-14_11-25-29.jpg" alt="Carl photo 6">
+                        </div>
+                        <div class="photo-card" style="--item-rotation: -2deg;">
+                            <img src="carls_images/photo_7_2026-06-14_11-25-29.jpg" alt="Carl photo 7">
+                        </div>
+                        <div class="photo-card" style="--item-rotation: 2deg;">
+                            <img src="carls_images/photo_8_2026-06-14_11-25-29.jpg" alt="Carl photo 8">
+                        </div>
+                        <div class="photo-card" style="--item-rotation: -1deg;">
+                            <img src="carls_images/photo_9_2026-06-14_11-25-29.jpg" alt="Carl photo 9">
+                        </div>
+                        <div class="photo-card" style="--item-rotation: 3deg;">
+                            <img src="carls_images/photo_10_2026-06-14_11-25-29.jpg" alt="Carl photo 10">
+                        </div>
+                        <div class="photo-card" style="--item-rotation: -3deg;">
+                            <img src="carls_images/photo_11_2026-06-14_11-25-29.jpg" alt="Carl photo 11">
+                        </div>
+                        <div class="photo-card" style="--item-rotation: 1deg;">
+                            <img src="carls_images/photo_12_2026-06-14_11-25-29.jpg" alt="Carl photo 12">
+                        </div>
+                        <div class="photo-card" style="--item-rotation: -2deg;">
+                            <img src="carls_images/photo_13_2026-06-14_11-25-29.jpg" alt="Carl photo 13">
+                        </div>
+                        <div class="photo-card" style="--item-rotation: 2deg;">
+                            <img src="carls_images/photo_14_2026-06-14_11-25-29.jpg" alt="Carl photo 14">
+                        </div>
+                        <div class="photo-card" style="--item-rotation: -1deg;">
+                            <img src="carls_images/photo_15_2026-06-14_11-25-29.jpg" alt="Carl photo 15">
                         </div>
                     </div>
                 </div>
@@ -450,21 +820,15 @@
             </div>
         </section>
 
-        <section id="page-letters" class="vault-page">
-            <div class="page-header">
-                <h1>The Secret Scroll Room</h1>
-                <p>Drop encapsulated text prompts to your co-op partner</p>
+        <div class="music-dock" id="music-dock" aria-label="Background music player">
+            <button class="music-toggle" type="button" id="music-toggle" aria-label="Play or pause background music" onclick="toggleMusic()">♪</button>
+            <div class="music-info">
+                <span>Best Part Loop</span>
+                <div class="music-status" id="music-status">Idle, tap to play</div>
+                <input class="music-volume" id="music-volume" type="range" min="0" max="100" value="55" aria-label="Music volume" oninput="setMusicVolume(this.value)">
             </div>
-            <div class="letter-card">
-                <form class="letter-form" onsubmit="event.preventDefault();">
-                    <label style="font-weight: 700; font-size: 1.2rem;">Write a sweet quest review...</label>
-                    <textarea placeholder="Type your dynamic love scroll here..."></textarea>
-                    <button type="submit" style="background: var(--dark-pink); color: white; border: 3px solid var(--text-dark); padding: 0.75rem; border-radius: 12px; font-weight: bold; width: 100%; box-shadow: 0 4px 0 #000; cursor: pointer;">
-                        DROP ITEM IN VAULT 🎁
-                    </button>
-                </form>
-            </div>
-        </section>
+            <audio id="vault-music" loop preload="auto" src="loversrock.mp3"></audio>
+        </div>
 
     </div>
 
@@ -484,6 +848,8 @@
                     vaultContent.style.opacity = "1";
                 }, 50);
                 startCounter();
+                showMusicDock();
+                attemptMusicAutoplay();
             } else {
                 errorMsg.style.display = "block";
                 document.getElementById("passcode-input").value = "";
@@ -499,21 +865,172 @@
 
             document.getElementById(`page-${pageId}`).classList.add('active-page');
             document.getElementById(`link-${pageId}`).classList.add('active');
+            closeNavMenu();
+        }
+
+        function toggleNavMenu() {
+            const navbar = document.querySelector('.navbar');
+            const toggleButton = document.querySelector('.nav-toggle');
+            const isOpen = navbar.classList.toggle('nav-open');
+
+            toggleButton.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+            toggleButton.textContent = isOpen ? '✕' : '☰';
+        }
+
+        function closeNavMenu() {
+            const navbar = document.querySelector('.navbar');
+            const toggleButton = document.querySelector('.nav-toggle');
+
+            if (!navbar.classList.contains('nav-open')) {
+                return;
+            }
+
+            navbar.classList.remove('nav-open');
+            toggleButton.setAttribute('aria-expanded', 'false');
+            toggleButton.textContent = '☰';
+        }
+
+        function switchMediaTab(tabId) {
+            const galleryPanel = document.getElementById('media-gallery');
+            const videosPanel = document.getElementById('media-videos');
+            const galleryTab = document.getElementById('tab-gallery');
+            const videosTab = document.getElementById('tab-videos');
+
+            const showGallery = tabId === 'gallery';
+
+            galleryPanel.classList.toggle('active', showGallery);
+            videosPanel.classList.toggle('active', !showGallery);
+            galleryTab.classList.toggle('active', showGallery);
+            videosTab.classList.toggle('active', !showGallery);
+            galleryTab.setAttribute('aria-selected', showGallery ? 'true' : 'false');
+            videosTab.setAttribute('aria-selected', showGallery ? 'false' : 'true');
+        }
+
+        function switchInventoryTab(tabId) {
+            const annaPanel = document.getElementById('inventory-panel-anna');
+            const carlPanel = document.getElementById('inventory-panel-carl');
+            const annaTab = document.getElementById('inventory-tab-anna');
+            const carlTab = document.getElementById('inventory-tab-carl');
+
+            const showAnna = tabId === 'anna';
+
+            annaPanel.classList.toggle('is-visible-mobile', showAnna);
+            annaPanel.classList.toggle('is-hidden-mobile', !showAnna);
+            carlPanel.classList.toggle('is-visible-mobile', !showAnna);
+            carlPanel.classList.toggle('is-hidden-mobile', showAnna);
+
+            annaTab.classList.toggle('active', showAnna);
+            carlTab.classList.toggle('active', !showAnna);
+            annaTab.setAttribute('aria-selected', showAnna ? 'true' : 'false');
+            carlTab.setAttribute('aria-selected', showAnna ? 'false' : 'true');
+        }
+
+        function showMusicDock() {
+            document.getElementById('music-dock').classList.add('visible');
+        }
+
+        function setMusicVolume(volume) {
+            const audio = document.getElementById('vault-music');
+            audio.volume = Math.max(0, Math.min(1, Number(volume) / 100));
+            document.getElementById('music-status').textContent = audio.paused ? 'Volume set, paused' : `Playing at ${volume}%`;
+        }
+
+        function toggleMusic() {
+            const audio = document.getElementById('vault-music');
+            const status = document.getElementById('music-status');
+            const button = document.getElementById('music-toggle');
+
+            if (audio.paused) {
+                audio.play().then(() => {
+                    status.textContent = `Playing at ${Math.round(audio.volume * 100)}%`;
+                    button.textContent = '❚❚';
+                }).catch(() => {
+                    status.textContent = 'Tap again if the browser blocked autoplay';
+                });
+            } else {
+                audio.pause();
+                status.textContent = 'Paused';
+                button.textContent = '♪';
+            }
+        }
+
+        function attemptMusicAutoplay() {
+            const audio = document.getElementById('vault-music');
+            const status = document.getElementById('music-status');
+            const button = document.getElementById('music-toggle');
+
+            audio.volume = 0.55;
+            audio.play().then(() => {
+                status.textContent = 'Playing at 55%';
+                button.textContent = '❚❚';
+            }).catch(() => {
+                status.textContent = 'Tap to start music';
+                button.textContent = '♪';
+            });
         }
 
         function startCounter() {
-            const startDate = new Date("2025-01-01"); 
-            const today = new Date();
-            const timeDiff = today - startDate;
-            const daysDiff = Math.floor(timeDiff / (1000 * 60 * 60 * 24));
-            
-            document.getElementById("days-counter").innerText = daysDiff;
+            const startDate = new Date("2026-04-12T00:00:00");
+
+            function updateCounter() {
+                const now = new Date();
+                const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+                const startOfStartDate = new Date(startDate.getFullYear(), startDate.getMonth(), startDate.getDate());
+                const timeDiff = startOfToday - startOfStartDate;
+                const daysDiff = Math.max(0, Math.floor(timeDiff / (1000 * 60 * 60 * 24)));
+
+                document.getElementById("days-counter").innerText = daysDiff;
+            }
+
+            function scheduleNextUpdate() {
+                const now = new Date();
+                const nextMidnight = new Date(now);
+                nextMidnight.setHours(24, 0, 0, 0);
+
+                const msUntilMidnight = nextMidnight - now;
+
+                window.setTimeout(() => {
+                    updateCounter();
+                    window.vaultCounterInterval = window.setInterval(updateCounter, 24 * 60 * 60 * 1000);
+                }, msUntilMidnight);
+            }
+
+            updateCounter();
+
+            if (window.vaultCounterInterval) {
+                window.clearInterval(window.vaultCounterInterval);
+                window.vaultCounterInterval = null;
+            }
+
+            if (window.vaultCounterTimeout) {
+                window.clearTimeout(window.vaultCounterTimeout);
+                window.vaultCounterTimeout = null;
+            }
+
+            scheduleNextUpdate();
         }
 
         document.getElementById("passcode-input").addEventListener("keypress", function(event) {
             if (event.key === "Enter") {
                 checkPasscode();
             }
+        });
+
+        document.addEventListener('click', function(event) {
+            const navbar = document.querySelector('.navbar');
+            const toggleButton = document.querySelector('.nav-toggle');
+
+            if (!navbar.classList.contains('nav-open')) {
+                return;
+            }
+
+            if (navbar.contains(event.target)) {
+                return;
+            }
+
+            navbar.classList.remove('nav-open');
+            toggleButton.setAttribute('aria-expanded', 'false');
+            toggleButton.textContent = '☰';
         });
     </script>
 </body>
